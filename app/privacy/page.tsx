@@ -11,7 +11,7 @@ const sections = [
     id: "scope",
     title: "Scope of this notice",
     content: <>
-      <p>This Privacy Notice explains how Finoveda handles personal data when you visit finoveda.in, submit the diagnostic form or communicate with us about a potential engagement. Finoveda determines why and how this information is used for those activities.</p>
+      <p>This Privacy Notice explains how Finoveda handles personal data when you visit finoveda.com, submit the diagnostic form or communicate with us about a potential engagement. Finoveda determines why and how this information is used for those activities.</p>
       <p>Client records created after a formal engagement begins may also be covered by the engagement letter, professional obligations and service-specific notices. If those terms differ for engagement records, the more specific terms apply to that processing.</p>
     </>,
   },

@@ -12,7 +12,7 @@ const sections = [
     id: "scope",
     title: "Scope and acceptance",
     content: <>
-      <p>These Terms of Use govern access to finoveda.in, its pages and the diagnostic enquiry flow operated under the Finoveda brand (together, the “Website”). By accessing the Website or submitting an enquiry, you agree to these Terms and our <Link href="/privacy">Privacy Notice</Link>.</p>
+      <p>These Terms of Use govern access to finoveda.com, its pages and the diagnostic enquiry flow operated under the Finoveda brand (together, the “Website”). By accessing the Website or submitting an enquiry, you agree to these Terms and our <Link href="/privacy">Privacy Notice</Link>.</p>
       <p>If you use the Website for a company or another organisation, you confirm that you are authorised to act for it and that “you” includes that organisation.</p>
     </>,
   },
