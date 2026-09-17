@@ -19,7 +19,7 @@ export function Footer() {
       </div>
       <div className="footer-bottom shell">
         <Logo inverted />
-        <p>Financial operations for ambitious Indian startups.</p>
+        <p>Financial operations for ambitious Indian startups. <a href="mailto:info@finoveda.com">info@finoveda.com</a></p>
         <div><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><span>© {new Date().getFullYear()}</span></div>
       </div>
     </footer>

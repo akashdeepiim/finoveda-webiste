@@ -5,7 +5,9 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Clock3 } from "lucide-react
 import { services } from "@/lib/content";
 import { capabilitySignals } from "@/lib/capabilitySignals";
 import { CapabilityArtifact } from "@/components/CapabilityArtifact";
+import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
+import { breadcrumbJsonLd, serviceJsonLd, serviceMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -14,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const service = services.find((item) => item.slug === slug);
   if (!service) return {};
-  return { title: service.title, description: service.short };
+  return serviceMetadata(service);
 }
 
 export default async function ServiceDetail({ params }: Props) {
@@ -26,6 +28,14 @@ export default async function ServiceDetail({ params }: Props) {
   const Icon = service.icon;
   const next = services[(index + 1) % services.length];
   return <>
+    <JsonLd data={[
+      breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Services", path: "/services" },
+        { name: service.title, path: `/services/${service.slug}` },
+      ]),
+      serviceJsonLd(service),
+    ]} />
     <section className="service-hero"><div className="shell">
       <Link href="/services" className="back-link"><ArrowLeft /> All capabilities</Link>
       <div className="service-hero-grid">

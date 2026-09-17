@@ -3,8 +3,13 @@ import Link from "next/link";
 import { ArrowUpRight, Eye, Gauge, LockKeyhole, MessagesSquare } from "lucide-react";
 import { PageIntro } from "@/components/PageIntro";
 import { Reveal } from "@/components/Reveal";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Why Finoveda", description: "Founder-speed financial operations with diligence-grade discipline." };
+export const metadata: Metadata = pageMetadata({
+  title: "Why Finoveda: Connected Finance for Startups",
+  description: "Meet Finoveda’s connected operating model: founder-speed finance, accounting and compliance with diligence-grade discipline for Indian startups.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return <>

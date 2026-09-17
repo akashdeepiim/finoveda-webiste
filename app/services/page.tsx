@@ -3,11 +3,30 @@ import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { ServiceGrid } from "@/components/ServiceGrid";
 import { Reveal } from "@/components/Reveal";
+import { JsonLd } from "@/components/JsonLd";
+import { services } from "@/lib/content";
+import { absoluteUrl, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Services", description: "Sixteen connected finance, compliance and advisory capabilities for startups." };
+export const metadata: Metadata = pageMetadata({
+  title: "Finance, Compliance & CFO Services for Startups",
+  description: "Explore 16 connected capabilities for Indian startups: bookkeeping, tax, GST, payroll, company secretarial, virtual CFO, fundraising and IPO readiness.",
+  path: "/services",
+});
+
+const servicesJsonLd = {
+  "@type": "ItemList",
+  name: "Finoveda startup finance capabilities",
+  itemListElement: services.map((service, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: service.title,
+    url: absoluteUrl(`/services/${service.slug}`),
+  })),
+};
 
 export default function ServicesPage() {
   return <>
+    <JsonLd data={[breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }]), servicesJsonLd]} />
     <section className="capability-index-hero">
       <div className="shell">
         <div className="capability-index-grid">

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { LegalDocument } from "@/components/LegalDocument";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy notice",
-  description: "How Finoveda collects, uses, shares and protects information submitted through its website.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy Notice",
+  description: "How Finoveda collects, uses, shares and protects information submitted through its website and free startup finance diagnostic.",
+  path: "/privacy",
+});
 
 const sections = [
   {

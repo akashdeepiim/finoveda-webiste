@@ -4,6 +4,7 @@ import { FinanceConsole } from "@/components/FinanceConsole";
 import { ServiceGrid } from "@/components/ServiceGrid";
 import { Journey } from "@/components/Journey";
 import { Reveal } from "@/components/Reveal";
+import { StartupFinanceFaq } from "@/components/StartupFinanceFaq";
 
 export default function Home() {
   return (
@@ -111,6 +112,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <StartupFinanceFaq />
 
       <section className="section final-cta">
         <div className="shell final-cta-inner">

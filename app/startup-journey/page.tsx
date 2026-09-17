@@ -4,8 +4,13 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { PageIntro } from "@/components/PageIntro";
 import { Journey } from "@/components/Journey";
 import { Reveal } from "@/components/Reveal";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Startup journey", description: "The finance function your startup needs at formation, seed, growth and scale." };
+export const metadata: Metadata = pageMetadata({
+  title: "Startup Finance by Stage: Formation to IPO",
+  description: "See the accounting, tax, compliance and CFO support an Indian startup needs at formation, seed, growth and scale—and when to introduce it.",
+  path: "/startup-journey",
+});
 
 export default function JourneyPage() {
   return <>

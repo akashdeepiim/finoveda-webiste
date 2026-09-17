@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { services } from "@/lib/content";
+import { siteConfig } from "@/lib/seo";
 
-const base = "https://finoveda.com";
+const base = siteConfig.url;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const core: MetadataRoute.Sitemap = [

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalDocument } from "@/components/LegalDocument";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Terms of use",
-  description: "The terms that govern access to and use of the Finoveda website and diagnostic enquiry flow.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Terms of Use",
+  description: "The terms governing access to the Finoveda website, its startup finance capability information and the diagnostic enquiry flow.",
+  path: "/terms",
+});
 
 const sections = [
   {

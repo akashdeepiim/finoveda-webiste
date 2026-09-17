@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import { ArrowUpRight, Check, Clock3, FileSearch, Layers3, Radar, Route, ShieldCheck } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { Reveal } from "@/components/Reveal";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Talk to us", description: "Request a free financial diagnostic for your startup." };
+export const metadata: Metadata = pageMetadata({
+  title: "Free Startup Finance Diagnostic",
+  description: "Request a free Finoveda diagnostic across your startup’s books, tax, compliance, cap table and finance rhythm, with a practical priority map.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return <>
