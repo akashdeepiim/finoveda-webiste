@@ -24,8 +24,8 @@ export function Header() {
       <div className="nav-shell">
         <Logo />
         <nav className="desktop-nav" aria-label="Main navigation">
-          {nav.slice(0, 3).map((item) => (
-            <Link className={pathname === item.href ? "active" : ""} href={item.href} key={item.href}>{item.label}</Link>
+          {nav.slice(0, 4).map((item) => (
+            <Link className={pathname === item.href || pathname.startsWith(`${item.href}/`) ? "active" : ""} href={item.href} key={item.href}>{item.label}</Link>
           ))}
         </nav>
         <Link className="nav-cta" href="/contact">Free diagnostic <ArrowUpRight size={16} /></Link>

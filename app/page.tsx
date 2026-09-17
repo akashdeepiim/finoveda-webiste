@@ -5,6 +5,7 @@ import { ServiceGrid } from "@/components/ServiceGrid";
 import { Journey } from "@/components/Journey";
 import { Reveal } from "@/components/Reveal";
 import { StartupFinanceFaq } from "@/components/StartupFinanceFaq";
+import { InsightsPreview } from "@/components/InsightsPreview";
 
 export default function Home() {
   return (
@@ -112,6 +113,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <InsightsPreview />
 
       <StartupFinanceFaq />
 

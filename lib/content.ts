@@ -208,6 +208,7 @@ export const stages = [
 export const nav = [
   { href: "/services", label: "What we do" },
   { href: "/startup-journey", label: "Startup journey" },
+  { href: "/resources", label: "Field notes" },
   { href: "/about", label: "Why Finoveda" },
   { href: "/contact", label: "Talk to us" },
 ];

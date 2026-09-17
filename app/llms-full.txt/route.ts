@@ -1,5 +1,6 @@
 import { services, stages } from "@/lib/content";
 import { siteConfig, startupFinanceFaq } from "@/lib/seo";
+import { insights } from "@/lib/insights";
 
 export const dynamic = "force-static";
 
@@ -31,6 +32,9 @@ Page: ${siteConfig.url}/services/${service.slug}`)
   const faq = startupFinanceFaq
     .map((item) => `## ${item.question}\n\n${item.answer}`)
     .join("\n\n");
+  const fieldNotes = insights
+    .map((insight) => `## ${insight.title}\n\n${insight.answer}\n\nKey takeaways:\n${insight.takeaways.map((item) => `- ${item}`).join("\n")}\n\nRead: ${siteConfig.url}/resources/${insight.slug}`)
+    .join("\n\n");
 
   const body = `# Finoveda: expanded reference
 
@@ -53,6 +57,10 @@ ${stageGuide}
 # Capability reference
 
 ${serviceGuide}
+
+# Founder field notes
+
+${fieldNotes}
 
 # Common questions
 

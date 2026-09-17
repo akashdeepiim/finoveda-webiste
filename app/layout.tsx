@@ -58,7 +58,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-IN">
-      <head><link rel="describedby" href="/llms.txt" type="text/markdown" /></head>
+      <head>
+        <link rel="describedby" href="/llms.txt" type="text/markdown" />
+        <link rel="alternate" href="/feed.xml" type="application/rss+xml" title="Finoveda field notes" />
+      </head>
       <body>
         <JsonLd data={[organizationJsonLd, websiteJsonLd]} />
         <a className="skip-link" href="#main-content">Skip to main content</a>

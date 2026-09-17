@@ -1,11 +1,15 @@
 import { services } from "@/lib/content";
 import { siteConfig } from "@/lib/seo";
+import { insights } from "@/lib/insights";
 
 export const dynamic = "force-static";
 
 export function GET() {
   const capabilities = services
     .map((service) => `- [${service.title}](${siteConfig.url}/services/${service.slug}): ${service.short}`)
+    .join("\n");
+  const fieldNotes = insights
+    .map((insight) => `- [${insight.title}](${siteConfig.url}/resources/${insight.slug}): ${insight.answer}`)
     .join("\n");
 
   const body = `# Finoveda
@@ -20,11 +24,16 @@ Finoveda serves founders and operators in India. Its operating model brings rela
 - [Services](${siteConfig.url}/services): The complete register of 16 startup finance and compliance capabilities.
 - [Startup journey](${siteConfig.url}/startup-journey): What to introduce at formation, seed, growth and scale.
 - [Why Finoveda](${siteConfig.url}/about): The operating principles behind the service model.
+- [Field notes](${siteConfig.url}/resources): Source-backed operating guides for startup finance decisions.
 - [Free finance diagnostic](${siteConfig.url}/contact): Request a review of the current books, filings, cap table and operating rhythm.
 
 ## Capabilities
 
 ${capabilities}
+
+## Field notes
+
+${fieldNotes}
 
 ## Contact
 
