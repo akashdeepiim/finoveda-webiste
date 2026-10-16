@@ -1,8 +1,10 @@
-node_modules
-.next
-.local
-.DS_Store
-*.log
-.env*
+node_modules/
+.next/
+out/
+.netlify/
+.env
+.env.*
 !.env.example
-tmp
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
