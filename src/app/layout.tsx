@@ -2,6 +2,8 @@ import "@fontsource-variable/host-grotesk";
 import "@fontsource/fragment-mono";
 import "./globals.css";
 import "./pages.css";
+// the cookie banner's styles (Policy Library file) ship with the site's own stylesheet, so they never hold up the first paint
+import "../../public/assets/cookie-consent.css";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Suspense } from "react";
@@ -48,7 +50,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en-IN" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME }} />
-        <link rel="stylesheet" href="/assets/cookie-consent.css" />
         <script dangerouslySetInnerHTML={{ __html: `window.FVConsentConfig=Object.assign(${JSON.stringify(consent)},{cookieDomain:/(^|\\.)finoveda\\.com$/.test(location.hostname)?".finoveda.com":""});` }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([organization(st), website()]) }} />
       </head>
@@ -59,7 +60,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Footer st={st} logo={LOGO_SVG} />
         </CartProvider>
         <a className="wa" href={`https://wa.me/${st.whatsapp}`} target="_blank" rel="noopener" aria-label="Chat with FinoVeda on WhatsApp"><span style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: IC["whatsapp-logo"] || "" }} /></a>
-        <Script src="/assets/cookie-consent.js" strategy="afterInteractive" />
+        <Script src={`/assets/cookie-consent.js?v=${process.env.NEXT_PUBLIC_CC_VERSION || "1"}`} strategy="afterInteractive" />
         <Suspense fallback={null}><Analytics id={ga} /></Suspense>
       </body>
     </html>

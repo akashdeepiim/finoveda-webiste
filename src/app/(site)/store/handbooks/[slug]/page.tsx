@@ -31,7 +31,7 @@ export default async function Handbook({ params }: { params: Promise<{ slug: str
       <section className="wrap phead" style={{ paddingBottom: 0 }}><Crumbs items={crumbs} /></section>
       <section className="wrap sec tight" style={{ paddingTop: 24 }}><div className="prod">
         <div className="prod-side">
-          <Link href={`${path}/look-inside`} aria-label={`Look inside ${b.title}`} className="coverlink"><BookCover b={b} size="lg" /></Link>
+          <Link href={`${path}/look-inside`} className="coverlink"><span className="sr">Look inside {b.title}</span><BookCover b={b} size="lg" /></Link>
           <Link className="btn btn-ghost" href={`${path}/look-inside`}><Icon name="book-open" /> Look inside</Link>
           <p className="xs muted" style={{ textAlign: "center", maxWidth: "26em" }}>Title page, full contents and the opening of chapter 1, as they appear in the book.</p>
         </div>
