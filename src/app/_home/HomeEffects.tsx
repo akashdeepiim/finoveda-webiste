@@ -14,14 +14,13 @@ export default function HomeEffects() {
     const story = $("#top")!;
     const offs: (() => void)[] = [];
 
-    const glOK = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } })();
+    // creating a WebGL context costs real time on a phone, so the check waits until the story is about to load
+    const glOK = () => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } };
     const over = { hero: true, pin: false }; w.FV_paper = false;
     w.FV_hdr = () => { const dark = over.hero || (over.pin && !w.FV_paper && !story.classList.contains("static")); w.FV_setHdrDark?.(dark); };
     const goStatic = (nogl: boolean) => { story.classList.add("static"); if (nogl) story.classList.add("nogl"); w.FV_hdr(); };
-    if (RM || !glOK) goStatic(!glOK);
+    if (RM) goStatic(!glOK());
     w.FV_storyFail = () => goStatic(true);
-    const t9 = setTimeout(() => { if (!w.FV_storyReady && !story.classList.contains("static")) goStatic(true); }, 9000);
-    offs.push(() => clearTimeout(t9));
     const topLine = { rootMargin: "0px 0px -100% 0px" };
     const io1 = new IntersectionObserver(es => { over.hero = es[0].isIntersecting; w.FV_hdr(); }, topLine); io1.observe($(".hero")!);
     const io2 = new IntersectionObserver(es => { over.pin = es[0].isIntersecting; w.FV_hdr(); }, topLine); io2.observe($("#story")!);
@@ -43,9 +42,31 @@ export default function HomeEffects() {
 
     initMonth(offs, RM, FINE);
 
+    /* Everything heavy waits for the visitor: smooth scrolling, the scroll-linked motion and the 3D story load on the first
+       scroll, touch, key, click or pointer movement (or when the story comes into view). The opening screen has no 3D, so
+       nothing is lost, and the page is quick to show and to respond to the first tap. */
+    let alive = true, woke = false;
+    const INTENT = ["scroll", "wheel", "touchstart", "pointerdown", "pointermove", "keydown"] as const;
+    const wake = () => {
+      if (woke || !alive) return;
+      woke = true; sleep();
+      motion();
+      /* the 3D story, loaded only on the home page and only when it can run */
+      if (!story.classList.contains("static") && !glOK()) goStatic(true);
+      if (!story.classList.contains("static")) {
+        const t9 = setTimeout(() => { if (!w.FV_storyReady && !story.classList.contains("static")) goStatic(true); }, 9000);
+        offs.push(() => clearTimeout(t9));
+        import("./story/scene.js").then(m => { if (alive) m.startStory(); }).catch(() => goStatic(true));
+      }
+    };
+    const io3 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting && e.intersectionRatio > 0)) wake(); });
+    io3.observe($("#story")!);
+    INTENT.forEach(ev => addEventListener(ev, wake, { passive: true }));
+    const sleep = () => { io3.disconnect(); INTENT.forEach(ev => removeEventListener(ev, wake)); };
+    offs.push(sleep);
+
     /* smooth scrolling and the scroll-linked motion (desktop pointer only) */
-    let alive = true;
-    (async () => {
+    const motion = () => (async () => {
       const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
       if (!alive) return;
       gsap.registerPlugin(ScrollTrigger);
@@ -69,9 +90,6 @@ export default function HomeEffects() {
       }
       offs.push(() => ScrollTrigger.getAll().forEach(t => t.kill()));
     })();
-
-    /* the 3D story, loaded only on the home page and only when it can run */
-    if (!story.classList.contains("static")) import("./story/scene.js").then(m => { if (alive) m.startStory(); }).catch(() => goStatic(true));
 
     return () => { alive = false; offs.forEach(f => { try { f(); } catch { /* already gone */ } }); w.FV_storyReady = false; };
   }, []);

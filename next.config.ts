@@ -1,4 +1,9 @@
 import type { NextConfig } from "next";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+
+/* The cookie banner script is versioned by its content, so browsers can keep it for a year and still pick up a change at once. */
+const CC_VERSION = createHash("sha256").update(readFileSync("./public/assets/cookie-consent.js")).digest("hex").slice(0, 12);
 
 /* Old finoveda.com addresses (the previous Next.js site) and the review copy's hash routes map to the new pages.
    Every one is a 301, as asked; Next.js would otherwise answer 308 for permanent redirects. */
@@ -71,7 +76,9 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [{ protocol: "https", hostname: "rgjhisxrhqozjkkysxyy.supabase.co", pathname: "/storage/v1/object/public/media/**" }],
   },
-  experimental: { serverActions: { bodySizeLimit: "5mb" } },
+  env: { NEXT_PUBLIC_CC_VERSION: CC_VERSION },
+  // the stylesheet goes inside each page instead of a separate file that holds up the first paint on slow phones
+  experimental: { serverActions: { bodySizeLimit: "5mb" }, inlineCss: true },
   // share-card fonts are read from disk when a new card is drawn at run time
   outputFileTracingIncludes: { "/**": ["./src/assets/og/*.woff"] },
   async headers() {
@@ -85,8 +92,9 @@ const nextConfig: NextConfig = {
         { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
         { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
       ] },
-      // the brand files and the cookie banner change rarely
+      // the brand files change rarely; the cookie banner script is versioned (?v=) so it can be kept for a year
       { source: "/assets/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800" }] },
+      { source: "/assets/cookie-consent.js", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
     ];
   },
   async redirects() {

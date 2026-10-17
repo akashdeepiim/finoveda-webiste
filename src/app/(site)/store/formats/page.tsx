@@ -65,7 +65,7 @@ export default async function Formats({ searchParams }: { searchParams: Promise<
         <p className="small muted" style={{ marginBottom: 14 }}>{plural(list.length, "product")}{q ? ` matching “${q}”` : ""}. {gstNote(st.gstin)} Every format comes in editable Word and print-ready PDF.</p>
         {shown.length ? <ul className="fmlist">{shown.map(p => { const u = fillUrl(st.formatsUrl, p); return (
           <li key={p.sku} className="fmrow acts"><Sheets /><div><h3><Link href={`/store/formats/${p.sku}`}>{p.name}</Link></h3><p>{p.area}, {plural(p.n, "format")}, {plural(p.pages, "page")}</p></div>
-            <div className="buy"><b className="num">{inr(p.price)}</b>{u ? <a className="small" href={u} target="_blank" rel="noopener noreferrer" aria-label={`Fill ${p.name} online from ${inr(p.fill)}, opens in a new tab`}>Fill online from {inr(p.fill)}</a> : null}</div>
+            <div className="buy"><b className="num">{inr(p.price)}</b>{u ? <a className="small" href={u} target="_blank" rel="noopener noreferrer">Fill online from {inr(p.fill)}<span className="sr">: {p.name}, opens in a new tab</span></a> : null}</div>
             <div className="row"><AddToCart item={{ type: "fm", id: p.sku, name: p.name, price: p.price }} className="btn btn-primary btn-sm" /><Link className="btn btn-ghost btn-sm" href={`/store/formats/${p.sku}`} aria-label={`Details of ${p.name}`}>Details</Link></div></li>); })}</ul>
           : <div className="empty"><h3>No formats match</h3><p>Try another word or practice area.</p></div>}
         {pages > 1 ? <nav className="pagination" aria-label="Pages">

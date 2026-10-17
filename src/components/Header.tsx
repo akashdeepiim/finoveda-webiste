@@ -12,6 +12,8 @@ const RES = [["/law-library", "Law library"], ["/blog", "Blog"], ["/news", "News
 
 const I = ({ n }: { n: string }) => <span style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: IC[n] || "" }} />;
 
+/* The bar's links are on every page, so they are not prefetched as soon as the page loads (that work competes with the first
+   paint on phones); the page they open is fetched when clicked. */
 export default function Header({ logo, fams }: { logo: string; fams: Fam[] }) {
   const path = usePathname() || "/";
   const home = path === "/";
@@ -44,7 +46,7 @@ export default function Header({ logo, fams }: { logo: string; fams: Fam[] }) {
     <header className={`top${home && dark && !menu ? " dark" : ""}`} id="hdr">
       <a className="skip" href="#main">Skip to content</a>
       <div className="wrap nav" ref={bar}>
-        <Link className="brand" href="/" aria-label="FinoVeda home"><span style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: logo }} /></Link>
+        <Link className="brand" href="/" prefetch={false} aria-label="FinoVeda home"><span style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: logo }} /></Link>
         <ul>
           <li>
             <button type="button" aria-expanded={menu === "svc"} aria-controls="mega-svc" onClick={() => setMenu(menu === "svc" ? null : "svc")} {...(isSvc ? { "aria-current": "page" as const } : {})}>Services <I n="caret-down" /></button>
@@ -53,8 +55,8 @@ export default function Header({ logo, fams }: { logo: string; fams: Fam[] }) {
               <div className="mfoot"><Link className="textlink" href="/services">All 27 services</Link><span className="small muted">We prepare. Independent professionals sign.</span></div>
             </div>}
           </li>
-          <li><Link href="/how-we-work" {...cur("/how-we-work")}>How we work</Link></li>
-          {RES.map(([p, l]) => <li key={p}><Link href={p} {...cur(p)}>{l}</Link></li>)}
+          <li><Link href="/how-we-work" prefetch={false} {...cur("/how-we-work")}>How we work</Link></li>
+          {RES.map(([p, l]) => <li key={p}><Link href={p} prefetch={false} {...cur(p)}>{l}</Link></li>)}
           <li>
             <button type="button" aria-expanded={menu === "co"} aria-controls="mega-co" onClick={() => setMenu(menu === "co" ? null : "co")} {...(isCo ? { "aria-current": "page" as const } : {})}>Company <I n="caret-down" /></button>
             {menu === "co" && <div className="mega sm" id="mega-co"><div>{COMPANY.map(([p, l]) => <Link key={p} href={p}>{l}</Link>)}</div></div>}
@@ -62,8 +64,8 @@ export default function Header({ logo, fams }: { logo: string; fams: Fam[] }) {
         </ul>
         <span className="grow" />
         {showCart && <button type="button" className="btn btn-ghost btn-sm cartbtn" aria-label={`Cart, ${cart.items.length} item${cart.items.length === 1 ? "" : "s"}`} onClick={() => cart.open()}><I n="shopping-bag" />{cart.items.length > 0 && <span className="badge" aria-hidden="true">{cart.items.length}</span>}</button>}
-        <Link className="signin" href="/sign-in" {...cur("/sign-in")}>Sign in</Link>
-        <Link className="btn btn-primary hcbtn" href="/health-check">Free Health Check</Link>
+        <Link className="signin" href="/sign-in" prefetch={false} {...cur("/sign-in")}>Sign in</Link>
+        <Link className="btn btn-primary hcbtn" href="/health-check" prefetch={false}>Free Health Check</Link>
         <button type="button" className="btn btn-ghost btn-sm burger" aria-label="Open menu" aria-expanded={sheet} onClick={() => setSheet(true)}><I n="list" /></button>
       </div>
       {/* The menu sheet renders into <body>: the header's backdrop blur would otherwise trap a fixed element inside the 64px bar. */}
