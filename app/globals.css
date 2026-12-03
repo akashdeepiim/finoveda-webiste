@@ -97,6 +97,27 @@ h1 em, h2 em { color: var(--coral); font-family: var(--serif); font-weight: 400;
 .bars::before, .bars::after { border-top: 1px dashed rgba(255,255,255,.09); content: ""; left: 0; position: absolute; right: 0; top: 30%; }
 .bars::after { top: 66%; }
 .bars i { background: linear-gradient(to top, rgba(130,173,255,.2), var(--lime)); border-radius: 3px 3px 0 0; flex: 1; position: relative; z-index: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > div { animation: hero-copy-enter .7s cubic-bezier(.2,.8,.2,1) backwards; }
+  .hero-copy > div:nth-child(2) { animation-delay: .06s; }
+  .hero-copy > div:nth-child(3) { animation-delay: .12s; }
+  .hero-copy > div:nth-child(4) { animation-delay: .18s; }
+  .hero-copy > div:nth-child(5) { animation-delay: .24s; }
+  .finance-console { animation: finance-console-enter .72s cubic-bezier(.2,.8,.2,1) .16s backwards; }
+  .finance-console .bars i { animation: finance-bar-enter .7s ease-out backwards; transform-origin: bottom; }
+
+  @keyframes hero-copy-enter {
+    from { opacity: .75; transform: translateY(24px); }
+  }
+  @keyframes finance-console-enter {
+    from { opacity: .75; transform: translateY(22px) scale(.98); }
+  }
+  @keyframes finance-bar-enter {
+    from { transform: scaleY(0); }
+  }
+}
+
 .chart-axis { color: #7187b1; display: flex; font-size: 7px; justify-content: space-between; padding-top: 6px; }
 .console-tasks { border: 1px solid var(--line); border-radius: 16px; margin-top: 14px; overflow: hidden; }
 .console-tasks > div { align-items: center; background: white; display: grid; grid-template-columns: 32px 1fr auto; padding: 10px 12px; }
@@ -719,6 +740,7 @@ h1 em, h2 em { color: var(--coral); font-family: var(--serif); font-weight: 400;
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
 
 /* Search, accessibility and founder FAQ */

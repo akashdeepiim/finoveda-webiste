@@ -135,7 +135,7 @@ export default async function InsightPage({ params }: Props) {
             </section>
 
             <section className="article-related-services" aria-labelledby="related-services-heading">
-              <span className="eyebrow">Related Finoveda capabilities</span>
+              <span className="eyebrow">Related finance topics</span>
               <h2 id="related-services-heading">Put the field note to work</h2>
               <div>{relatedServices.map((service) => <Link href={`/services/${service.slug}`} key={service.slug}><span>{service.number}</span><strong>{service.title}</strong><ArrowUpRight /></Link>)}</div>
             </section>

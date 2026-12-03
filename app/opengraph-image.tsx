@@ -22,7 +22,7 @@ export default function OpenGraphImage() {
             <span style={{ color: "#82adff" }}>Keep the numbers ahead.</span>
           </div>
         </div>
-        <div style={{ color: "#93aaa1", display: "flex", gap: 28, fontSize: 16 }}><span>Books</span><span>Tax</span><span>Compliance</span><span>Virtual CFO</span><span>Fundraise</span><span>IPO</span></div>
+        <div style={{ color: "#93aaa1", display: "flex", gap: 28, fontSize: 16 }}><span>Books</span><span>Close</span><span>Compliance</span><span>Cash & runway</span><span>Reporting</span><span>Audit evidence</span></div>
       </div>
     </div>,
     size,

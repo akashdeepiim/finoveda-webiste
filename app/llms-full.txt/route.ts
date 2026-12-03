@@ -1,4 +1,4 @@
-import { services, stages } from "@/lib/content";
+import { services, stages, veritasWorkflows } from "@/lib/content";
 import { siteConfig, startupFinanceFaq } from "@/lib/seo";
 import { insights } from "@/lib/insights";
 
@@ -12,17 +12,17 @@ export function GET() {
   const serviceGuide = services
     .map((service) => `## ${service.number}. ${service.title}
 
-${service.promise}
+${service.intro}
 
-Summary: ${service.short}
+${service.short}
 
 Relevant stages: ${service.stages.join(", ")}.
 
-Work covered:
-${service.work.map((item) => `- ${item}`).join("\n")}
+Topics to discuss
+${service.topics.map((item) => `- ${item}`).join("\n")}
 
-Typical outputs:
-${service.deliverables.map((item) => `- ${item}`).join("\n")}
+Example outputs
+${service.exampleOutputs.map((item) => `- ${item}`).join("\n")}
 
 When it matters: ${service.when}
 
@@ -38,23 +38,23 @@ Page: ${siteConfig.url}/services/${service.slug}`)
 
   const body = `# Finoveda: expanded reference
 
-> A plain-text reference for understanding Finoveda’s startup finance, accounting, compliance and CFO capabilities.
+> ${siteConfig.description}
 
-## What Finoveda is
+## Finoveda Veritas
 
-Finoveda is a connected financial operations partner for ambitious Indian startups. It coordinates books, tax, payroll, governance, management reporting and transaction readiness so the company works from one operating context rather than a loose network of advisors.
+${veritasWorkflows}
 
-The model is designed around one named engagement lead, a visible calendar, a structured close and records that stay ready for investors, auditors and boards. The free diagnostic reviews the current setup and returns a practical priority map; it does not create an advisor-client relationship or an obligation to proceed.
+## Engagement scope
 
-## Professional independence
+The free diagnostic is an initial conversation about the current setup and priorities. Platform access, advisory work, deliverables, owners, fees and schedules depend on the written engagement.
 
-A statutory auditor cannot also provide certain bookkeeping, internal-audit, advisory or outsourced finance services to the same company. Finoveda defines that boundary before engagement and coordinates with an independent auditor where required.
+Before work begins, we clarify who prepares records, who reviews them and who is responsible for filings or independent sign-off where applicable.
 
 # Finance by startup stage
 
 ${stageGuide}
 
-# Capability reference
+# Finance topics and example outputs
 
 ${serviceGuide}
 

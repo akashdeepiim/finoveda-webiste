@@ -44,7 +44,7 @@ export function ContactForm() {
       </div>
       <div className="field-grid">
         <label><span>Your stage</span><select name="stage" required defaultValue=""><option value="" disabled>Select a stage</option>{stageOptions.map((option) => <option key={option}>{option}</option>)}</select></label>
-        <label><span>Where can we help?</span><select name="service" required defaultValue=""><option value="" disabled>Select a focus</option><option>Full finance function</option><option>Books and compliance</option><option>Virtual CFO</option><option>Fundraise or diligence</option><option>ESOP / FEMA / transaction</option><option>Something else</option></select></label>
+        <label><span>What would you like to discuss?</span><select name="service" required defaultValue=""><option value="" disabled>Select a focus</option><option>Finance setup</option><option>Books and compliance</option><option>Virtual CFO advisory</option><option>Fundraise or diligence</option><option>ESOP / FEMA / transaction</option><option>Something else</option></select></label>
       </div>
       <label><span>What is keeping you up?</span><textarea name="message" required minLength={10} placeholder="A little context helps us make the first conversation useful." rows={5} maxLength={1200} /></label>
       <label className="honeypot" aria-hidden="true"><span>Website</span><input name="website" tabIndex={-1} autoComplete="off" /></label>

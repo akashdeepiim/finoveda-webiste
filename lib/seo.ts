@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import type { Service } from "@/lib/content";
+import { type Service, veritasWorkflows } from "@/lib/content";
 
 export const siteConfig = {
   name: "Finoveda",
   url: "https://www.finoveda.com",
   email: "info@finoveda.com",
-  defaultTitle: "Finoveda | Finance & CFO Services for Indian Startups",
+  defaultTitle: "Finoveda | Startup Finance, Reporting & Advisory",
   description:
-    "Connected bookkeeping, tax, compliance, virtual CFO, fundraising and IPO-readiness services for Indian startups—from incorporation to scale.",
+    "Bookkeeping, close, compliance tracking and management reporting in Veritas. Discuss finance and advisory support for your Indian startup.",
 } as const;
 
 export function absoluteUrl(path = "/") {
@@ -57,12 +57,7 @@ export function pageMetadata({
 
 export function serviceMetadata(service: Service): Metadata {
   const title = `${service.title} for Indian Startups`;
-  const combined = `${service.short} ${service.promise}`;
-  const description = combined.length <= 158
-    ? combined
-    : `${combined.slice(0, 155).replace(/\s+\S*$/, "")}…`;
-
-  return pageMetadata({ title, description, path: `/services/${service.slug}` });
+  return pageMetadata({ title, description: service.short, path: `/services/${service.slug}` });
 }
 
 export const organizationJsonLd = {
@@ -114,29 +109,23 @@ export function breadcrumbJsonLd(items: Array<{ name: string; path: string }>) {
   };
 }
 
-export function serviceJsonLd(service: Service) {
+export function servicePageJsonLd(service: Service) {
+  const url = absoluteUrl(`/services/${service.slug}`);
   return {
-    "@type": "Service",
-    "@id": `${absoluteUrl(`/services/${service.slug}`)}#service`,
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
     name: service.title,
-    serviceType: service.title,
-    url: absoluteUrl(`/services/${service.slug}`),
+    url,
     description: service.short,
-    provider: { "@id": `${siteConfig.url}/#organization` },
-    areaServed: { "@type": "Country", name: "India" },
-    audience: {
-      "@type": "BusinessAudience",
-      audienceType: "Indian startups and growth companies",
-    },
-    category: "Financial, compliance and CFO services",
+    publisher: { "@id": `${siteConfig.url}/#organization` },
+    isPartOf: { "@id": `${siteConfig.url}/#website` },
   };
 }
 
 export const startupFinanceFaq = [
   {
     question: "What does Finoveda handle for startups?",
-    answer:
-      "Finoveda connects bookkeeping, accounting, tax, GST, payroll, company secretarial work, virtual CFO support, fundraising readiness and IPO-readiness work in one operating rhythm.",
+    answer: `${veritasWorkflows} We confirm which workflows and advisory work fit your needs, who will do the work and on what schedule in the written engagement.`,
   },
   {
     question: "When should a startup bring in a structured finance function?",
@@ -146,12 +135,12 @@ export const startupFinanceFaq = [
   {
     question: "What happens in the free finance diagnostic?",
     answer:
-      "Finoveda reviews the current setup across books, filings, cap table and operating rhythm, identifies what is clean, risky and likely to matter next, and proposes a practical starting scope. There is no obligation to continue.",
+      "We discuss your current setup, what is changing and which records or decisions need attention first. If there is a fit, we can propose a written scope and schedule. There is no obligation to continue.",
   },
   {
     question: "Can the same firm provide bookkeeping and statutory audit services?",
     answer:
-      "Not in every situation. Independence requirements can prevent a statutory auditor from providing certain bookkeeping, internal-audit, advisory or outsourced finance services to the same company. Finoveda maps the boundary before appointment and coordinates with an independent auditor where required.",
+      "The permitted scope depends on the appointment and applicable independence requirements. Before work begins, we clarify who prepares the evidence and who is responsible for any independent audit or sign-off.",
   },
 ] as const;
 
