@@ -5,10 +5,9 @@ import type { LBlock } from "@/lib/library";
 import type { Post } from "@/lib/posts";
 import { areaById, NEWS_AREA } from "@/lib/library";
 
-export const COST_LINE = "In our view it costs less and is easier to manage than an in-house accounts team.";
-export const CONTROLS = ["Every user has a role; staff see only the clients on their team.", "Two-step sign-in for staff, and sign-offs by OTP or DSC.",
-  "Maker, checker and partner approvals, with posting limits by level.", "Months lock when a partner signs the close; changes after that need a reasoned reopen.",
-  "Every change is logged with who, when and why.", "Statements carry a label that says exactly what they are."];
+export const CONTROLS = ["Role-based access to company records.", "Two-step sign-in for hosted staff access.",
+  "Review and posting permissions.", "Month-end close status and controls.",
+  "Audit trails for recorded changes.", "Reporting and evidence packs for review."];
 export const PARTNER_NOTE = "A “partner” at FinoVeda is our most senior level of reviewing staff, not a partner of a CA firm. FinoVeda is a company and does not sign audit reports.";
 
 export function Ticks({ list, icon = "check-circle" }: { list: string[]; icon?: string }) {

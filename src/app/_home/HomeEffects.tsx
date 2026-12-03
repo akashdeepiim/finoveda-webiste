@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import { initMonth } from "./month";
 
-/* The home page's motion: the opening words, smooth scrolling, the month deck, module tilt, and the 3D story.
+/* Smooth scrolling, the month deck, module tilt, and the 3D story.
    With reduced motion, or without WebGL, the story reads as a page. */
 export default function HomeEffects() {
   useEffect(() => {
@@ -26,44 +26,42 @@ export default function HomeEffects() {
     const io2 = new IntersectionObserver(es => { over.pin = es[0].isIntersecting; w.FV_hdr(); }, topLine); io2.observe($("#story")!);
     offs.push(() => { io1.disconnect(); io2.disconnect(); w.FV_setHdrDark?.(false); });
 
-    /* the opening words rise once */
-    const h1 = $("#h1");
-    if (h1 && !RM && !h1.dataset.wrapped) {
-      let i = 0; h1.dataset.wrapped = "1";
-      const wrapWords = (node: Node) => { [...node.childNodes].forEach(n => {
-        if (n.nodeType === 3) { const frag = document.createDocumentFragment();
-          (n.textContent || "").split(/(\s+)/).forEach(part => { if (!part) return; if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-            const wd = document.createElement("span"); wd.className = "w"; wd.setAttribute("aria-hidden", "true"); const s = document.createElement("span"); s.style.setProperty("--i", String(i++)); s.textContent = part; wd.appendChild(s); frag.appendChild(wd); });
-          (n as ChildNode).replaceWith(frag);
-        } else if (n.nodeType === 1) wrapWords(n); }); };
-      h1.setAttribute("aria-label", h1.textContent || ""); wrapWords(h1);
-      requestAnimationFrame(() => document.body.classList.add("go"));
-    }
-
     initMonth(offs, RM, FINE);
 
-    /* Everything heavy waits for the visitor: smooth scrolling, the scroll-linked motion and the 3D story load on the first
-       scroll, touch, key, click or pointer movement (or when the story comes into view). The opening screen has no 3D, so
-       nothing is lost, and the page is quick to show and to respond to the first tap. */
-    let alive = true, woke = false;
-    const INTENT = ["scroll", "wheel", "touchstart", "pointerdown", "pointermove", "keydown"] as const;
-    const wake = () => {
-      if (woke || !alive) return;
-      woke = true; sleep();
-      motion();
-      /* the 3D story, loaded only on the home page and only when it can run */
-      if (!story.classList.contains("static") && !glOK()) goStatic(true);
-      if (!story.classList.contains("static")) {
-        const t9 = setTimeout(() => { if (!w.FV_storyReady && !story.classList.contains("static")) goStatic(true); }, 9000);
-        offs.push(() => clearTimeout(t9));
-        import("./story/scene.js").then(m => { if (alive) m.startStory(); }).catch(() => goStatic(true));
-      }
+    // Scroll effects can warm up on intent. The 3D bundle waits until the story is visible.
+    let alive = true;
+    let motionStarted = false;
+    const intent = ["scroll", "wheel", "touchstart", "pointerdown", "pointermove", "keydown"] as const;
+    const stopIntent = () => intent.forEach(event => removeEventListener(event, wakeMotion));
+    const wakeMotion = () => {
+      if (RM || motionStarted || !alive) return;
+      motionStarted = true;
+      stopIntent();
+      void motion().catch(() => { /* native scrolling is still available */ });
     };
-    const io3 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting && e.intersectionRatio > 0)) wake(); });
-    io3.observe($("#story")!);
-    INTENT.forEach(ev => addEventListener(ev, wake, { passive: true }));
-    const sleep = () => { io3.disconnect(); INTENT.forEach(ev => removeEventListener(ev, wake)); };
-    offs.push(sleep);
+    if (!RM) {
+      const storyObserver = new IntersectionObserver(entries => {
+        if (!alive || !entries.some(entry => entry.isIntersecting && entry.intersectionRatio > 0)) return;
+        storyObserver.disconnect();
+        wakeMotion();
+        if (!glOK()) {
+          goStatic(true);
+          return;
+        }
+        const timeout = setTimeout(() => {
+          if (!w.FV_storyReady && !story.classList.contains("static")) goStatic(true);
+        }, 9000);
+        offs.push(() => clearTimeout(timeout));
+        void import("./story/scene.js").then(({ startStory }) => {
+          if (alive && !story.classList.contains("static")) startStory();
+        }).catch(() => {
+          if (alive) goStatic(true);
+        });
+      }, { threshold: 0.001 });
+      storyObserver.observe($("#story")!);
+      intent.forEach(event => addEventListener(event, wakeMotion, { passive: true }));
+      offs.push(stopIntent, () => storyObserver.disconnect());
+    }
 
     /* smooth scrolling and the scroll-linked motion (desktop pointer only) */
     const motion = () => (async () => {

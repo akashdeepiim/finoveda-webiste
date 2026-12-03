@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { SITE_URL } from "./env";
 
 export const BRAND = "FinoVeda";
-export const DEFAULT_DESC = "FinoVeda runs your books, compliance and reports on Veritas, its own platform, checked against the law every month. Free Business Health Check, law library, handbooks and formats.";
+export const DEFAULT_DESC = "Veritas supports bookkeeping, reconciliation, close, compliance tracking and reporting. Discuss finance and advisory work with FinoVeda.";
 
 /** One title, one description, one canonical per page; Open Graph and Twitter follow from them. */
 export function meta(o: { title: string; description: string; path: string; image?: string; noindex?: boolean; type?: "website" | "article"; published?: string; modified?: string }): Metadata {

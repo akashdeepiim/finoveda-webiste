@@ -12,7 +12,7 @@ export default function ContactForm({ mode = "contact", service, serviceName }: 
   const [st, act, pending] = useActionState<FormState, FormData>(contactAction, { ok: false });
   const [hide, setHide] = useState<FormState | null>(null);
   const isCall = mode === "call", isPriv = mode === "privacy";
-  if (st.ok && st !== hide) return <Done st={st} title={isCall ? "Request received" : "Message received"} text={isCall ? "We will email you to confirm a slot, usually within one working day." : isPriv ? "We acknowledge privacy requests within 2 working days and answer within 30 days." : "We usually reply within one working day."} again={() => setHide(st)} />;
+  if (st.ok && st !== hide) return <Done st={st} title={isCall ? "Request received" : "Message received"} text={isCall ? "We will email you to confirm a slot." : isPriv ? "We acknowledge privacy requests within 2 working days and answer within 30 days." : "We’ll reply to the email address you provided."} again={() => setHide(st)} />;
   const v = st.ok ? {} : st.values || {}, e = st.ok ? {} : st.fields || {};
   const topic = v.topic || (isCall ? "Book a call" : isPriv ? PRIV : service ? "A service" : "");
   return (

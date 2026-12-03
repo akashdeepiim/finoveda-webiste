@@ -7,7 +7,7 @@ import { getSettings } from "@/lib/settings";
 import Direct from "@/components/ContactDirect";
 import grievance from "@content/legal/grievance.json";
 
-const DESC = "Contact FinoVeda: ask about a service, the platform or the store, book a call, or reach the Grievance Officer. We usually reply within one working day.";
+const DESC = "Contact FinoVeda to discuss finance work, ask about Veritas or the store, book a call, or reach the Grievance Officer.";
 export const metadata = meta({ title: "Contact FinoVeda", description: DESC, path: "/contact" });
 
 export default async function Contact({ searchParams }: { searchParams: Promise<{ service?: string }> }) {
@@ -16,7 +16,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
   return (
     <>
       <PageHead crumbs={[{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }]} title="Talk to FinoVeda" path="/contact" description={DESC} type="ContactPage"
-        lede={s ? `Ask about ${s.name.toLowerCase()}. We usually reply within one working day.` : "Ask about a service, the platform or the store. We usually reply within one working day."} />
+        lede={s ? `Ask about ${s.name.toLowerCase()} and what to include in your engagement.` : "Ask about finance work, Veritas or the store."} />
       <section className="wrap sec tight" style={{ paddingTop: 0 }}>
         <div className="formgrid">
           <div className="formcard"><ContactForm service={s?.id} serviceName={s?.name} /></div>

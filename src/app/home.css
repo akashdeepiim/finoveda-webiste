@@ -55,11 +55,11 @@
 .h1{font-weight:680;font-size:clamp(46px,7vw,108px);line-height:.95;letter-spacing:-.048em;color:#F7F5EF;text-wrap:balance;max-width:13.5em}
 .h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
 .h1 .w>span{display:inline-block}
-.go .h1 .w>span{animation:wordup 1s var(--ease-out) both;animation-delay:calc(var(--i) * 60ms + 200ms)}
+.hero .h1 .w>span{animation:wordup 1s var(--ease-out) both;animation-delay:calc(var(--i) * 60ms + 200ms)}
 /* the books are kept: a double rule under the total, drawn in */
 .dbl{color:var(--mint);padding-bottom:.1em;background-image:linear-gradient(var(--mint),var(--mint)),linear-gradient(var(--mint),var(--mint));background-repeat:no-repeat;
   background-size:100% .045em,100% .045em;background-position:0 calc(100% - .02em),0 calc(100% - .13em);-webkit-box-decoration-break:slice;box-decoration-break:slice}
-.go .dbl{animation:dblrule 1.5s var(--ease-out) 1.05s both}
+.hero .dbl{animation:dblrule 1.5s var(--ease-out) 1.05s both}
 @keyframes dblrule{0%{background-size:0% .045em,0% .045em}55%{background-size:100% .045em,18% .045em}100%{background-size:100% .045em,100% .045em}}
 .hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:32px 48px;flex-wrap:wrap}
 .hero-l{display:grid;gap:26px;max-width:38em}

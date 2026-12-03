@@ -15,8 +15,8 @@ export default function Home() {
       <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: HOME_TOP }} />
       <section className="sec idx" aria-labelledby="idx-h">
         <div className="wrap">
-          <div className="sec-head"><span className="label">Services</span><h2 className="h2" id="idx-h">Twenty-seven services, one ledger under all of them.</h2>
-            <p className="lead">{S.families.length} families, from bookkeeping to cross-border work. We prepare; where the law reserves a signature, an independent professional you appoint signs.</p></div>
+          <div className="sec-head"><span className="label">Services</span><h2 className="h2" id="idx-h">Twenty-seven finance and advisory topics.</h2>
+            <p className="lead">{S.families.length} families, from bookkeeping to cross-border work. Agree platform access, advisory scope, responsibilities and timing in your written engagement.</p></div>
           <div className="famidx">
             {S.families.map(f => (
               <div key={f.id} className="famcol">
